@@ -34,11 +34,6 @@ class ExpenseRepository @Inject constructor(
         endDate: LocalDateTime
     ): Flow<Double?> = expenseDao.getTotalByTypeAndDateRange(type, startDate, endDate)
 
-    fun getCategoryTotals(
-        startDate: LocalDateTime,
-        endDate: LocalDateTime
-    ): Flow<Map<ExpenseCategory, Double>> = expenseDao.getCategoryTotals(startDate, endDate)
-
     suspend fun insertExpense(expense: Expense): Long = expenseDao.insertExpense(expense)
 
     suspend fun updateExpense(expense: Expense) = expenseDao.updateExpense(expense)

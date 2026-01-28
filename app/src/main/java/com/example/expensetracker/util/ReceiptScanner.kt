@@ -5,7 +5,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.tasks.await
 import java.util.regex.Pattern
 import javax.inject.Inject
@@ -14,7 +14,7 @@ import javax.inject.Singleton
 @Singleton
 class ReceiptScanner @Inject constructor() {
 
-    private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+    private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
     // 金额匹配正则表达式
     private val amountPattern = Pattern.compile(

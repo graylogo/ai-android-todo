@@ -1,6 +1,5 @@
 package com.example.expensetracker.ui.screens.addexpense
 
-import android.Manifest
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,11 +26,9 @@ import com.example.expensetracker.data.model.ExpenseCategory
 import com.example.expensetracker.data.model.TransactionType
 import com.example.expensetracker.ui.theme.ExpenseRed
 import com.example.expensetracker.ui.theme.IncomeGreen
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberPermissionState
 import java.time.format.DateTimeFormatter
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddExpenseScreen(
     expenseId: Long? = null,
@@ -204,7 +201,7 @@ fun CategoryGrid(
     onCategorySelected: (ExpenseCategory) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ExpenseCategory.values().chunked(4).forEach { row ->
+        ExpenseCategory.values().toList().chunked(4).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)

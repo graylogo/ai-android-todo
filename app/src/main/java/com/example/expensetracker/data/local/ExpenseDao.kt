@@ -31,8 +31,6 @@ interface ExpenseDao {
         endDate: LocalDateTime
     ): Flow<Double?>
 
-    @Query("SELECT category, SUM(amount) as total FROM expenses WHERE type = 'EXPENSE' AND date BETWEEN :startDate AND :endDate GROUP BY category ORDER BY total DESC")
-    fun getCategoryTotals(startDate: LocalDateTime, endDate: LocalDateTime): Flow<Map<ExpenseCategory, Double>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertExpense(expense: Expense): Long
